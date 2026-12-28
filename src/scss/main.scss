@@ -916,3 +916,69 @@ dialog::backdrop {
     scroll-behavior: smooth;
   }
 }
+
+.project.with-demo {
+  grid-column: 1 / -1;
+  scroll-margin-top: 16px;
+  .cover {
+    position: relative;
+    background: #182d4d;
+    justify-content: start;
+    padding: 0;
+    aspect-ratio: 2.05;
+    img {
+      position: absolute;
+      height: auto;
+      width: 77%;
+      left: 6%;
+      top: 13%;
+    }
+    .mobile-shot {
+      width: 19%;
+      left: auto;
+      right: 6%;
+      top: 21%;
+      border: 3px solid #0c1525;
+      border-radius: 10px;
+      box-shadow: 0 3px 16px #03081235;
+    }
+  }
+  .project-links {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    .demo {
+      margin-right: auto;
+      color: #8ab7ff;
+      font-weight: 700;
+      padding: 4px 0;
+    }
+    .demo:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+@media (min-width: 721px) {
+  .project.with-demo {
+    display: grid;
+    grid-template-columns: 46% minmax(0, 1fr);
+    .cover {
+      aspect-ratio: auto;
+      min-height: min(22vw, 270px);
+      align-items: center;
+      img { top: auto; border-radius: 7px; }
+      .mobile-shot { top: 18%; }
+    }
+    .cardside {
+      justify-content: center;
+      padding: clamp(20px, 2.5vw, 36px);
+    }
+    .project-links { margin-top: 0; }
+  }
+}
+@media (max-width: 390px) {
+  .project.with-demo .project-links {
+    gap: 6px;
+    .textbtn { font-size: .84rem; }
+  }
+}

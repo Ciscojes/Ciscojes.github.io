@@ -125,6 +125,42 @@ const projects = [
       ["Integración continua", "Continuous integration", "/actions"],
     ],
   },
+  {
+    title: "Atajo",
+    repo: "atajo",
+    media: "atajo.png",
+    mobile: "atajo-movil.png",
+    demo: "https://ciscojes.github.io/atajo/?preview",
+    tag: ["Aplicación web · Supabase", "Web app · Supabase"],
+    alt: ["Panel de Atajo con categorías, favoritos y enlaces", "Atajo dashboard with categories, favorites and links"],
+    description: [
+      "Organiza enlaces por categoría y encuentra tus favoritos desde el móvil o el escritorio. Prueba la colección de ejemplo sin crear una cuenta.",
+      "Organize bookmarks by category and find your favorites on mobile or desktop. Explore the sample collection without creating an account.",
+    ],
+    stack: "JavaScript · Supabase · PostgreSQL · Playwright · GitHub Actions",
+    context: [
+      "Desarrollé Atajo para guardar y consultar enlaces en distintos dispositivos. La demo usa una colección temporal que se restablece al recargar la página.",
+      "I built Atajo to save and find bookmarks across devices. The demo uses a temporary collection that resets on reload.",
+    ],
+    facts: [
+      [
+        "Configuré la autenticación con Supabase y las políticas de acceso por fila en PostgreSQL para que cada persona gestione sus propios enlaces.",
+        "I configured Supabase authentication and PostgreSQL row-level security so each person can manage their own bookmarks.",
+      ],
+      [
+        "Si una búsqueda no encuentra coincidencias en la categoría actual, se puede ampliar a toda la colección sin volver a escribirla.",
+        "When a search finds no matches in the current category, users can search the entire collection without retyping the query.",
+      ],
+      [
+        "Automaticé pruebas de búsqueda, edición, orden y accesibilidad en Playwright para escritorio y móvil.",
+        "I automated desktop and mobile tests for search, editing, reordering and accessibility with Playwright.",
+      ],
+    ],
+    links: [
+      ["Políticas de acceso", "Access policies", "/blob/main/supabase/schema.sql"],
+      ["Pruebas", "Tests", "/blob/main/tests/atajo.spec.js"],
+    ],
+  },
 ];
 const others = [
   [
@@ -174,13 +210,18 @@ let lang = 0;
 const t = (a, b) => (lang ? b : a);
 const sections = all("[data-en]");
 sections.forEach((e) => (e.dataset.es = e.textContent));
+function demoLink(p) {
+  return p.demo
+    ? `<a class="textbtn demo" href="${p.demo}">${t("Probar sin cuenta", "Try the demo")}</a>`
+    : "";
+}
 function cards() {
   $("#featured").innerHTML = projects
     .map(
-      (p, i) => `<article class="project">
-<div class="cover ${p.media.split(".")[0]}"><img src="/imagenes/${p.media}" alt="${p.alt[lang]}"></div>
+      (p, i) => `<article class="project${p.demo ? " with-demo" : ""}"${p.demo ? ` id="${p.repo}"` : ""}>
+<div class="cover ${p.media.split(".")[0]}"><img src="/imagenes/${p.media}" alt="${p.alt[lang]}">${p.mobile ? `<img class="mobile-shot" loading="lazy" src="/imagenes/${p.mobile}" alt="${t("Vista móvil de", "Mobile view of")} ${p.title}">` : ""}</div>
 <div class="cardside"><div class="meta">${p.tag[lang]}</div><h3>${p.title}</h3><p>${p.description[lang]}</p>
-<div class="project-links"><button class="open textbtn" data-index="${i}" aria-label="${t("Ver detalles de", "View details for")} ${p.title}">${t("Ver detalles", "View details")}</button><a href="${git + p.repo}" aria-label="${p.title} · GitHub">${icon("gh")}</a></div></div></article>`,
+<div class="project-links"><button class="open textbtn" data-index="${i}" aria-label="${t("Ver detalles de", "View details for")} ${p.title}">${t("Ver detalles", "View details")}</button>${demoLink(p)}<a href="${git + p.repo}" aria-label="${p.title} · GitHub">${icon("gh")}</a></div></div></article>`,
     )
     .join("");
   $("#others").innerHTML = others
@@ -194,7 +235,7 @@ function cards() {
 const dlg = $("#detail");
 function openDetails(p) {
   $("#content").innerHTML =
-    `<div class="meta">${p.tag[lang]}</div><h2 id="project-title">${p.title}</h2><p>${p.context[lang]}</p><h3>${t("Mi aportación", "My contribution")}</h3><ul>${p.facts.map((f) => "<li>" + f[lang] + "</li>").join("")}</ul><h3>${t("Tecnologías del proyecto", "Project stack")}</h3><p>${p.stack}</p><div class="links">${p.links.map((l) => '<a href="' + git + p.repo + l[2] + '">' + l[lang] + "</a>").join("")}</div><a class="btn primary" href="${git + p.repo}">${icon("gh")}${t("Ver repositorio", "View repository")}</a>`;
+    `<div class="meta">${p.tag[lang]}</div><h2 id="project-title">${p.title}</h2><p>${p.context[lang]}</p><h3>${t("Mi aportación", "My contribution")}</h3><ul>${p.facts.map((f) => "<li>" + f[lang] + "</li>").join("")}</ul><h3>${t("Tecnologías del proyecto", "Project stack")}</h3><p>${p.stack}</p><div class="links">${demoLink(p)}${p.links.map((l) => '<a href="' + git + p.repo + l[2] + '">' + l[lang] + "</a>").join("")}</div><a class="btn primary" href="${git + p.repo}">${icon("gh")}${t("Ver repositorio", "View repository")}</a>`;
   dlg.showModal();
   dlg.scrollTop = 0;
 }

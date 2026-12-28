@@ -2,7 +2,7 @@
 
 [Ver el sitio en GitHub Pages](https://ciscojes.github.io/)
 
-Portafolio en español e inglés de desarrollo backend con Python, agentes de IA y AWS. La portada presenta ORQENTIVA, CloudPulse HA y JobRadar. Los proyectos adicionales se pueden desplegar desde la misma sección.
+Portafolio en español e inglés de desarrollo backend con Python, agentes de IA y AWS. La portada presenta ORQENTIVA, CloudPulse HA, JobRadar y Atajo. Los proyectos adicionales se pueden desplegar desde la misma sección.
 
 ## Desarrollo
 
