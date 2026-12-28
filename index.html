@@ -1,731 +1,276 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jesús Granados | Backend Python e IA aplicada</title>
     <meta
       name="description"
-      content="Portafolio de Jesús Francisco Granados Mora, Desarrollador de software junior | Python, TypeScript e IA aplicada."
-    >
-    <meta name="author" content="Jesús Francisco Granados Mora">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#07111f">
-    <meta property="og:type" content="profile">
-    <meta property="og:locale" content="es_CR">
-    <meta property="og:title" content="Jesús Granados · Desarrollador de software junior | Python, TypeScript e IA aplicada">
+      content="Portafolio de Jesús Granados, desarrollador backend junior en Costa Rica. APIs con FastAPI, agentes con LangGraph y despliegue en AWS."
+    />
+    <meta name="theme-color" content="#080f1d" />
+    <meta name="author" content="Jesús Francisco Granados Mora" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ciscojes.github.io/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:title" content="Jesús Granados | Backend Python e IA aplicada" />
+    <meta property="og:url" content="https://ciscojes.github.io/" />
+    <meta property="og:image" content="https://ciscojes.github.io/imagenes/jesus-granados.jpg" />
     <meta
       property="og:description"
-      content="Desarrollador de software junior | Python, TypeScript e IA aplicada. Conoce mis proyectos, habilidades y formación."
-    >
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Jesús Granados · Desarrollador de software junior | Python, TypeScript e IA aplicada">
-    <meta
-      name="twitter:description"
-      content="Portafolio profesional con proyectos en Python, FastAPI, Docker, redes e inteligencia artificial."
-    >
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <title>Jesús Granados · Desarrollador de software junior | Python, TypeScript e IA aplicada</title>
+      content="Proyectos de backend, agentes de IA y AWS. Conoce ORQENTIVA, CloudPulse HA y JobRadar."
+    />
+    <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Jesús Francisco Granados Mora",
-        "jobTitle": "Desarrollador de software junior",
+        "jobTitle": "Desarrollador backend junior",
         "email": "mailto:jfrangranadosmora@gmail.com",
         "telephone": "+50660697544",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "San José",
-          "addressCountry": "CR"
-        },
-        "sameAs": [
-          "https://github.com/Ciscojes",
-          "https://www.linkedin.com/in/jesus-granados-ba9aab1b4/"
-        ],
+        "address": { "@type": "PostalAddress", "addressCountry": "CR" },
+        "sameAs": ["https://github.com/Ciscojes", "https://www.linkedin.com/in/jesus-granados-ba9aab1b4/"],
         "knowsAbout": [
           "Python",
           "FastAPI",
           "PostgreSQL",
           "Docker",
           "Redes Cisco",
-          "Inteligencia artificial"
-        ]
+          "Inteligencia artificial",
+          "LangGraph",
+          "RAG",
+          "AWS"
+        ],
+        "image": "https://ciscojes.github.io/imagenes/jesus-granados.jpg",
+        "url": "https://ciscojes.github.io/"
       }
     </script>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin />
+
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-    <header class="encabezado" data-header>
-      <div class="container barra-navegacion">
-        <a class="logo" href="#inicio" aria-label="Ir al inicio">
-          <span class="logo-codigo">JG</span>
-          <span class="logo-nombre">Jesús Granados</span>
-        </a>
-
-        <button
-          class="boton-menu"
-          type="button"
-          aria-label="Abrir menú"
-          aria-expanded="false"
-          aria-controls="menu"
-          data-boton-menu
-        >
-          <span></span><span></span><span></span>
-        </button>
-
-        <nav class="menu" id="menu" aria-label="Navegación principal" data-nav>
-          <a href="#sobre-mi">Sobre mí</a>
-          <a href="#habilidades">Habilidades</a>
-          <a href="#proyectos">Proyectos</a>
-          <a href="#formacion">Formación</a>
-          <a class="menu-contacto" href="#contacto">Contacto</a>
+    <a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+    <header>
+      <div class="wrap bar">
+        <a href="#inicio" class="logo" aria-label="Jesús Granados"
+          ><img src="/favicon.svg" alt="" width="82" height="37"
+        /></a>
+        <nav id="nav" aria-label="Secciones">
+          <a href="#proyectos" data-en="Projects">Proyectos</a>
+          <a href="#habilidades" data-en="Skills">Habilidades</a>
+          <a href="#sobre-mi" data-en="About me">Sobre mí</a>
+          <a href="#formacion" data-en="Education">Formación</a>
         </nav>
+        <div class="actions">
+          <div class="language">
+            <button lang="es" data-lang="es" aria-pressed="true" aria-label="Español">ES</button
+            ><span>/</span
+            ><button lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+          </div>
+          <a class="btn outline contact" href="#contacto"
+            ><i data-icon="mail"></i><span data-en="Contact">Contacto</span></a
+          >
+          <button id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Menú">
+            <i data-icon="menu"></i>
+          </button>
+        </div>
       </div>
     </header>
-
-    <main id="contenido">
-      <section class="portada" id="inicio">
-        <div class="container portada-contenido">
-          <div class="presentacion">
-            <p class="eyebrow">
-              Disponible para oportunidades backend y Full Stack junior
-            </p>
-            <h1>
-              Jesús Granados
-            </h1>
-            <p class="texto-principal">
-              Desarrollador de software junior | Python, TypeScript e IA aplicada
-            </p>
-            <p class="texto-secundario">
-              Desarrollo APIs con FastAPI y PostgreSQL, construyo interfaces con TypeScript e integro IA en aplicaciones web. Mi siguiente paso es desarrollar agentes que puedan trabajar con esas APIs.
-            </p>
-
-            <div class="botones-portada">
-              <a class="boton boton-principal" href="#proyectos">
-                Ver mis proyectos
-                <span aria-hidden="true">→</span>
-              </a>
-              <a
-                class="boton boton-secundario"
-                href="./documentos/Jesus_Granados_CV.pdf"
-                download
-              >
-                Descargar CV
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-
-            <ul class="enlaces-sociales" aria-label="Enlaces profesionales">
-              <li>
-                <a
-                  href="https://github.com/Ciscojes"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub de Jesús Granados"
-                >
-                  GitHub ↗
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/jesus-granados-ba9aab1b4/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn de Jesús Granados"
-                >
-                  LinkedIn ↗
-                </a>
-              </li>
-              <li><span>San José, Costa Rica</span></li>
-              <li><a href="tel:+50660697544">+506&nbsp;6069&nbsp;7544</a></li>
-            </ul>
+    <main id="main">
+      <section class="hero wrap" id="inicio">
+        <div class="bio">
+          <div class="availability">
+            <b></b><span data-en="Open to junior roles">Disponible para puestos junior</span>
           </div>
-
-          <aside class="resumen-profesional" aria-label="Resumen profesional">
-            <p class="resumen-titulo">Mi perfil</p>
-            <dl>
-              <div><dt>Base técnica</dt><dd>Técnico en Redes</dd></div>
-              <div><dt>Desarrollo</dt><dd>APIs con Python e interfaces con TypeScript</dd></div>
-              <div><dt>IA aplicada</dt><dd>Tutor que consulta lecciones y cita sus fuentes</dd></div>
-              <div><dt>Trabajo publicado</dt><dd>8 proyectos con código y documentación</dd></div>
-            </dl>
-          </aside>
-        </div>
-      </section>
-
-      <section class="seccion sobre" id="sobre-mi">
-        <div class="container sobre-contenido">
-          <div>
-            <p class="numero-seccion">01 / Sobre mí</p>
-            <h2>Del trabajo preciso a las soluciones digitales</h2>
-          </div>
-          <div class="sobre-texto">
-            <p class="sobre-destacado">
-              Desde 2019 trabajo en carpintería en AICON Edificadora. En el taller aprendí a revisar las medidas antes de cortar y a coordinar cada entrega con el equipo.
-            </p>
-            <p>
-              Llevo ese hábito de comprobar mi trabajo al código. En JobRadar colaboré en la interfaz de Next.js, las notificaciones y las pruebas. En ORQENTIVA desarrollo una API de reservas con FastAPI y PostgreSQL donde cada negocio solo puede consultar sus propios datos. Soy Técnico en Redes por la Universidad Castro Carazo.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="seccion zona-habilidades" id="habilidades">
-        <div class="container">
-          <div class="titulo-seccion">
-            <div>
-              <p class="numero-seccion">02 / Habilidades</p>
-              <h2>Habilidades técnicas</h2>
-            </div>
-          </div>
-
-          <div class="lista-habilidades">
-            <article class="habilidad habilidad-destacada">
-              <h3>Desarrollo Full Stack</h3>
-              <p>Interfaces responsive, aplicaciones web, APIs REST y automatizaciones guiadas por requisitos y especificaciones.</p>
-              <ul class="etiquetas">
-                <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>FastAPI</li>
-                <li>React</li><li>Next.js</li>
-                <li>Node.js</li><li>Express</li><li>HTML</li><li>Sass / CSS</li>
-                <li>Vite</li><li>Spec-Driven Development</li>
-              </ul>
-            </article>
-
-            <article class="habilidad">
-              <h3>Redes y seguridad</h3>
-              <p>Fundamentos sólidos de infraestructura empresarial y protección de sistemas.</p>
-              <ul class="etiquetas">
-                <li>CCNA</li><li>CCNP</li><li>Routing</li>
-                <li>Switching</li><li>Ciberseguridad</li>
-              </ul>
-            </article>
-
-            <article class="habilidad">
-              <h3>Integración de inteligencia artificial</h3>
-              <p>IA generativa aplicada al desarrollo, integración de modelos y gestión de contexto.</p>
-              <ul class="etiquetas">
-                <li>Gemini</li><li>Cloudflare Workers AI</li><li>APIs de IA</li><li>Prompt engineering</li>
-                <li>RAG</li><li>OCR</li><li>Bases de conocimiento</li><li>MCP en profundización</li>
-                <li>Chatbots</li><li>Agentes IA</li>
-              </ul>
-            </article>
-
-            <article class="habilidad">
-              <h3>Datos y calidad</h3>
-              <p>Persistencia, migraciones, pruebas automatizadas y documentación técnica.</p>
-              <ul class="etiquetas">
-                <li>PostgreSQL</li><li>SQLite</li><li>SQLAlchemy</li>
-                <li>Pytest</li><li>Pruebas E2E</li><li>Alembic</li><li>Migraciones</li><li>Documentación</li>
-              </ul>
-            </article>
-
-            <article class="habilidad">
-              <h3>Herramientas y entrega</h3>
-              <p>Organización modular, control de versiones, contenedores y entrega automatizada.</p>
-              <ul class="etiquetas">
-                <li>Git</li><li>GitHub</li><li>Linux</li>
-                <li>Docker</li><li>GitHub Actions</li><li>CI/CD</li>
-              </ul>
-            </article>
-            <article class="habilidad">
-              <h3>Infraestructura en AWS</h3>
-              <p>En el laboratorio CloudPulse HA distribuí tráfico entre cuatro servidores y comprobé que Auto Scaling reemplazaba una instancia al sacarla de servicio.</p>
-              <ul class="etiquetas"><li>AWS</li><li>EC2</li><li>Application Load Balancer</li><li>Auto Scaling</li></ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="seccion zona-proyectos" id="proyectos">
-        <div class="container">
-          <div class="titulo-seccion">
-            <div>
-              <p class="numero-seccion">03 / Proyectos</p>
-              <h2>Proyectos</h2>
-            </div>
-            <p>
-              Aplicaciones de negocio, proyectos colaborativos y prácticas
-              frontend. Cada proyecto indica su estado y enlaza su código.
-            </p>
-          </div>
-
-          <div class="lista-proyectos">
-            <article class="proyecto">
-              <div class="numero-proyecto">01</div>
-              <div class="proyecto-contenido">
-                <div class="tipo-proyecto"><span>Full Stack · Gestión inmobiliaria</span><span class="estado-proyecto">En desarrollo</span></div>
-                <h3>AICON Web</h3><p>Sitio público, catálogo inmobiliario, panel administrativo y CRM para AICON Edificadora.</p>
-                <ul class="detalles-proyecto"><li>Catálogo, gestión comercial, cotizaciones y seguimiento de visitas.</li><li>Roles, políticas RLS y migraciones con Supabase.</li><li>Desarrollo guiado por especificaciones; pruebas, compilación y seguridad en CI.</li><li>Funcionalidades principales implementadas; preparación del lanzamiento en progreso.</li></ul>
-                <ul class="etiquetas"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>GitHub Actions</li></ul>
-                <a class="enlace-proyecto" href="https://github.com/Ciscojes/aicon-web" target="_blank" rel="noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-            <article class="proyecto">
-              <div class="numero-proyecto">02</div>
-              <div class="proyecto-contenido">
-                <div class="tipo-proyecto">
-                  <span>Full Stack · SaaS · Automatización</span>
-                  <span class="estado-proyecto">Proyecto funcional</span>
-                </div>
-                <h3>JobRadar</h3>
-                <p>
-                  Plataforma SaaS multiusuario que centraliza oportunidades,
-                  automatiza búsquedas y organiza candidaturas con alertas por
-                  Telegram.
-                </p>
-                <ul class="detalles-proyecto">
-                  <li>Mi contribución: frontend Next.js, experiencia de producto, notificaciones, pruebas e ingeniería del proyecto.</li>
-                  <li>Next.js como única interfaz; API FastAPI con autenticación, PostgreSQL y Alembic.</li>
-                  <li>Worker con colas persistentes, reintentos y vinculación verificada de Telegram.</li>
-                  <li>Pruebas automatizadas, migraciones y verificaciones en GitHub Actions.</li>
-                </ul>
-                <ul class="etiquetas">
-                  <li>Next.js</li><li>Python</li><li>FastAPI</li>
-                  <li>PostgreSQL</li><li>Docker</li><li>GitHub Actions</li>
-                </ul>
-                <a
-                  class="enlace-proyecto"
-                  href="https://github.com/Ciscojes/jobradar"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Explorar repositorio <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <figure class="visual-proyecto">
-                <img
-                  src="./imagenes/jobradar-nextjs.png"
-                  width="1400"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Pantalla de acceso de JobRadar con presentación del producto y formulario de inicio de sesión"
-                >
-                <figcaption>Experiencia de acceso del frontend Next.js</figcaption>
-              </figure>
-            </article>
-
-            <article class="proyecto">
-              <div class="numero-proyecto">03</div>
-              <div class="proyecto-contenido">
-                <div class="tipo-proyecto"><span>Full Stack · Finanzas · Pymes</span><span class="estado-proyecto">MVP en validación</span></div>
-                <h3>Deciflujo</h3><p>Aplicación de control financiero que conecta la operación diaria con presupuestos, reportes y decisiones.</p>
-                <ul class="detalles-proyecto"><li>Movimientos, cuentas, cobros y pagos, presupuestos y cierres mensuales.</li><li>Espacios multiempresa, roles e historial de auditoría.</li><li>SQLite local y PostgreSQL para despliegue, con migraciones versionadas.</li><li>Pruebas unitarias y E2E con SQLite y PostgreSQL; MVP en validación.</li></ul>
-                <ul class="etiquetas"><li>Next.js</li><li>TypeScript</li><li>SQLite</li><li>PostgreSQL</li><li>Pruebas E2E</li></ul>
-                <a class="enlace-proyecto" href="https://github.com/Ciscojes/deciflujo" target="_blank" rel="noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-            <article class="proyecto">
-              <div class="numero-proyecto">04</div>
-              <div class="proyecto-contenido">
-                <div class="tipo-proyecto">
-                  <span>IA · Educación · Full Stack</span>
-                  <span class="estado-proyecto">Proyecto funcional</span>
-                </div>
-                <h3>Tutor HTML &amp; CSS con Gemini</h3>
-                <p>
-                  Segundo cerebro educativo que consulta material de estudio,
-                  responde con fuentes y crea sesiones personalizadas de práctica.
-                </p>
-                <ul class="detalles-proyecto">
-                  <li>Flujo RAG con búsqueda SQLite FTS5 e integración Gemini.</li>
-                  <li>Extracción de PDF y OCR para documentos escaneados.</li>
-                  <li>Flashcards, repetición espaciada y panel de progreso.</li>
-                  <li>API Express con claves protegidas en el servidor.</li>
-                </ul>
-                <ul class="etiquetas">
-                  <li>JavaScript</li><li>Node.js</li><li>Express</li>
-                  <li>Gemini</li><li>SQLite</li><li>OCR</li>
-                </ul>
-                <a
-                  class="enlace-proyecto"
-                  href="https://github.com/Ciscojes/tutor-css-gemini"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Explorar repositorio <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <figure class="visual-proyecto">
-                <img
-                  src="./imagenes/tutor-html-css.webp"
-                  width="1400"
-                  height="936"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Tutor HTML y CSS con biblioteca Gemini, panel de progreso y sesión diaria"
-                >
-                <figcaption>Tutor con Gemini y documentos propios</figcaption>
-              </figure>
-            </article>
-
-            <article class="proyecto">
-              <div class="numero-proyecto">05</div>
-              <div class="proyecto-contenido">
-                <div class="tipo-proyecto"><span>IA · Educación · PWA</span><span class="estado-proyecto">MVP de estudio</span></div>
-                <h3>Brújula Máster IA</h3>
-                <p>Espacio de estudio de arquitectura y calidad de software, con lecciones guiadas, práctica y un tutor que cita las fuentes del curso.</p>
-                <ul class="detalles-proyecto">
-                  <li>Lecciones, glosario, tarjetas de repaso espaciado y seguimiento del progreso.</li>
-                  <li>Tutor con Cloudflare Workers AI y recuperación de contenido con citas.</li>
-                  <li>Progreso local, funcionamiento sin conexión y tutor local de respaldo.</li>
-                  <li>Diseño adaptable, temas claro y oscuro y pruebas automatizadas.</li>
-                </ul>
-                <ul class="etiquetas"><li>JavaScript</li><li>PWA</li><li>Cloudflare Workers AI</li><li>Recuperación con fuentes</li><li>localStorage</li></ul>
-                <a class="enlace-proyecto" href="https://github.com/Ciscojes/brujula-master-ia" target="_blank" rel="noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-
-            <article class="proyecto">
-              <div class="numero-proyecto">06</div>
-              <div class="proyecto-contenido">
-                <div class="tipo-proyecto">
-                  <span>Frontend · Landing page · Comunidad</span>
-                  <span class="estado-proyecto">Proyecto responsive</span>
-                </div>
-                <h3>GathSession</h3>
-                <p>
-                  Landing page para una plataforma de comunidades y encuentros,
-                  construida con HTML, Sass y JavaScript.
-                </p>
-                <ul class="detalles-proyecto">
-                  <li>Interfaz adaptable para escritorio, tablet y móvil.</li>
-                  <li>Maquetación semántica con CSS Grid y Flexbox.</li>
-                  <li>Navegación móvil accesible mediante teclado.</li>
-                  <li>Estilos organizados con Sass y compilación mediante Vite.</li>
-                </ul>
-                <ul class="etiquetas">
-                  <li>HTML5</li><li>Sass</li><li>CSS Grid</li>
-                  <li>Flexbox</li><li>JavaScript</li><li>Vite</li>
-                </ul>
-                <div class="enlaces-proyecto">
-                  <a
-                    class="enlace-proyecto"
-                    href="https://ciscojes.github.io/Gathsession/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Ver proyecto <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    class="enlace-proyecto"
-                    href="https://github.com/Ciscojes/Gathsession"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Repositorio <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-              <figure class="visual-proyecto visual-proyecto-panoramico">
-                <img
-                  src="./imagenes/gathsession.webp"
-                  width="1792"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Portada responsive de GathSession con el mensaje Build your best community y fotografías de miembros"
-                >
-                <figcaption>Comunidad y encuentros en una interfaz responsive</figcaption>
-              </figure>
-            </article>
-
-            <article class="proyecto">
-              <div class="numero-proyecto">07</div>
-              <div class="proyecto-contenido">
-                <div class="tipo-proyecto">
-                  <span>Frontend · Landing page · Spa</span>
-                  <span class="estado-proyecto">Proyecto responsive</span>
-                </div>
-                <h3>Beauty Spa</h3>
-                <p>
-                  Landing page para GlowQueen, un negocio de belleza y cuidado
-                  de la piel, reproducida a partir de un diseño de Figma.
-                </p>
-                <ul class="detalles-proyecto">
-                  <li>Adaptación responsive de un diseño original de 1920 × 1080 px.</li>
-                  <li>Hero visual con estadísticas, testimonios y llamadas a la acción.</li>
-                  <li>Navegación móvil accesible y contenido sin desbordamiento horizontal.</li>
-                  <li>Arquitectura de estilos con Sass y flujo de trabajo con Vite.</li>
-                </ul>
-                <ul class="etiquetas">
-                  <li>HTML5</li><li>Sass</li><li>CSS Grid</li>
-                  <li>Flexbox</li><li>JavaScript</li><li>Vite</li>
-                </ul>
-                <div class="enlaces-proyecto">
-                  <a
-                    class="enlace-proyecto"
-                    href="https://ciscojes.github.io/spa-beauty/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Ver proyecto <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    class="enlace-proyecto"
-                    href="https://github.com/Ciscojes/spa-beauty"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Repositorio <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-              <figure class="visual-proyecto visual-proyecto-panoramico">
-                <img
-                  src="./imagenes/beauty-spa.webp"
-                  width="1792"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Portada responsive de GlowQueen con servicios de belleza, estadísticas y una modelo"
-                >
-                <figcaption>Landing page de belleza adaptada desde Figma</figcaption>
-              </figure>
-            </article>
-
-            <article class="proyecto">
-              <div class="numero-proyecto">08</div>
-              <div class="proyecto-contenido">
-                <div class="tipo-proyecto">
-                  <span>Frontend · Portafolio · Figma</span>
-                  <span class="estado-proyecto">Proyecto responsive</span>
-                </div>
-                <h3>Adam Keyes Portfolio</h3>
-                <p>
-                  Portafolio frontend de una sola página reproducido desde Figma,
-                  con presentación, habilidades, galería de proyectos y contacto.
-                </p>
-                <ul class="detalles-proyecto">
-                  <li>Diseño responsive adaptado a escritorio, tableta y móvil.</li>
-                  <li>Maquetación con HTML5 semántico, CSS Grid y Flexbox.</li>
-                  <li>Arquitectura Sass modular con componentes reutilizables.</li>
-                  <li>Compilación con Vite y publicación mediante GitHub Pages.</li>
-                </ul>
-                <ul class="etiquetas">
-                  <li>HTML5</li><li>Sass</li><li>CSS Grid</li>
-                  <li>Flexbox</li><li>Responsive Design</li><li>Vite</li>
-                </ul>
-                <div class="enlaces-proyecto">
-                  <a
-                    class="enlace-proyecto"
-                    href="https://ciscojes.github.io/adam-keyes-portfolio/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Ver proyecto <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    class="enlace-proyecto"
-                    href="https://github.com/Ciscojes/adam-keyes-portfolio"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Repositorio <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-              <figure class="visual-proyecto">
-                <img
-                  src="./imagenes/adam-portfolio.webp?v=2"
-                  width="1000"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Portada responsive de Adam Keyes Portfolio con presentación, habilidades y proyectos"
-                >
-                <figcaption>Portafolio frontend responsive adaptado desde Figma</figcaption>
-              </figure>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="seccion trayectoria" id="experiencia">
-        <div class="container">
-          <div class="titulo-seccion">
-            <div>
-              <p class="numero-seccion">04 / Trayectoria</p>
-              <h2>Experiencia y transición profesional</h2>
-            </div>
-          </div>
-          <div class="linea-tiempo">
-            <article class="experiencia-item">
-              <div class="fecha-experiencia">2019 — Hoy</div>
-              <div class="punto-linea"></div>
-              <div class="experiencia-contenido">
-                <span>AICON Edificadora</span>
-                <h3>Carpintero</h3>
-                <ul class="lista-tareas">
-                  <li>Instalación de puertas y muebles.</li>
-                  <li>Construcción e instalación de gradas en madera.</li>
-                  <li>Elaboración de artesonados y revestimientos de pared.</li>
-                  <li>Trabajo preciso según medidas y requerimientos de cada proyecto.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="experiencia-item">
-              <div class="fecha-experiencia">2026 — Hoy</div>
-              <div class="punto-linea"></div>
-              <div class="experiencia-contenido">
-                <span>Experiencia práctica en tecnología</span>
-                <h3>Desarrollo de proyectos de software</h3>
-                <p>
-                  Construcción de AICON Web, JobRadar, Deciflujo, Brújula Máster IA y el tutor con IA
-                  y proyectos frontend para aplicar backend, bases
-                  de datos, pruebas, automatización, inteligencia artificial y
-                  desarrollo frontend.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="seccion formacion" id="formacion">
-        <div class="container">
-          <div class="titulo-seccion">
-            <div>
-              <p class="numero-seccion">05 / Formación</p>
-              <h2>Formación</h2>
-            </div>
-          </div>
-
-          <div class="estudios-actuales">
-            <article>
-              <span class="estado-estudio">Fase final</span>
-              <p>BIG School</p>
-              <h3>Máster en Desarrollo de Software con Inteligencia Artificial</h3>
-              <small>En ORQENTIVA, mi proyecto final, desarrollo una API que gestiona reservas y separa los datos de cada negocio.</small>
-            </article>
-            <article>
-              <span class="estado-estudio">En curso</span>
-              <p>Conquer Blocks</p>
-              <h3>Programa de Desarrollo Web Full Stack</h3>
-              <small>Pasé de maquetar páginas con HTML y CSS a colaborar en la interfaz de JobRadar con Next.js.</small>
-            </article>
-            <article>
-              <span class="estado-estudio">En curso</span>
-              <p>Commit Academy</p>
-              <h3>Cloud / AWS</h3>
-              <small>Prácticas con instancias EC2, grupos de seguridad y balanceo de carga.</small>
-            </article>
-          </div>
-
-          <div class="academias">
-            <details open>
-              <summary><span><strong>Commit Academy</strong><small>Cloud y operación</small></span><i>Certificado de formación</i></summary>
-              <ul><li><span>Fundamentos de AWS: Cloud, Serverless y Operación — completado</span></li></ul>
-            </details>
-            <details open>
-              <summary>
-                <span><strong>Cisco Networking Academy</strong><small>Castro Carazo y FUNDATEC</small></span>
-                <i>Formación completada</i>
-              </summary>
-              <ul>
-                <li><span>Técnico en Redes — Universidad Castro Carazo</span></li>
-                <li><span>CCNAv7: Introducción a Redes</span></li>
-                <li><span>CCNAv7: Switching, Routing and Wireless Essentials</span></li>
-                <li><span>CCNAv7: Redes empresariales, Seguridad y Automatización</span></li>
-                <li><span>Introducción a la Seguridad Cibernética</span></li>
-                <li><span>Cybersecurity Essentials</span></li>
-                <li><span>CCNP Enterprise: Core Networking y Advanced Routing</span></li>
-              </ul>
-            </details>
-
-            <details>
-              <summary>
-                <span><strong>Conquer Blocks</strong><small>Programación y desarrollo web</small></span>
-                <i>Formación completada</i>
-              </summary>
-              <ul>
-                <li><span>Pseudocódigo</span></li>
-                <li><span>Linux y la Terminal</span></li>
-                <li><span>Python y Python avanzado</span></li>
-                <li><span>Principios SOLID y acceso a bases de datos</span></li>
-                <li><span>Git y GitHub</span></li>
-                <li><span>HTML</span></li>
-                <li><span>CSS Selectores</span></li>
-              </ul>
-            </details>
-
-            <details>
-              <summary>
-                <span><strong>VLA Academy</strong><small>Programación, redes e IA</small></span>
-                <i>Formación completada</i>
-              </summary>
-              <ul>
-                <li><span>Preparación CCNAP — 72 horas</span></li>
-                <li><span>IA Generativa, ChatGPT y otras IA</span></li>
-                <li><span>Python — 72 horas</span></li>
-              </ul>
-            </details>
-
-            <details>
-              <summary>
-                <span><strong>Otras instituciones</strong><small>Formación especializada</small></span>
-                <i>8 estudios</i>
-              </summary>
-              <ul>
-                <li><span>Bachiller en Educación Media — CONED, UNED y MEP</span></li>
-                <li><span>Full Stack con Python — VTEK Academy, 192 horas</span></li>
-                <li><span>Chatbots y Agentes Inteligentes — TEC/FUNDATEC</span></li>
-                <li><span>Primeros pasos en IA — Daxus Latam</span></li>
-                <li><span>Semana de Python en la Práctica — Daxus Latam</span></li>
-                <li><span>Ciberseguridad y Hacking Ético — BIG School</span></li>
-                <li><span>Ejecutivo en Inglés para Servicios — INA, 987 horas</span></li>
-                <li><span>Electrónica General — Instituto COSVIC, 108 horas</span></li>
-              </ul>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="contacto" id="contacto">
-        <div class="container contacto-contenido">
-          <p class="numero-seccion">06 / Contacto</p>
-          <h2>Contacto profesional</h2>
-          <p>
-            Busco una oportunidad junior en backend con Python o en desarrollo Full Stack. Me interesan especialmente los equipos que integran modelos de IA y agentes en aplicaciones web. Puedo trabajar en remoto con empresas internacionales y en modalidad remota o híbrida en Costa Rica.
+          <h1>Jesús Granados<span>.</span></h1>
+          <p class="role" data-en="Backend Developer & Applied AI">Desarrollador backend e IA</p>
+          <p
+            class="lead"
+            data-en="I build APIs with Python and FastAPI, develop AI agents with LangGraph, and deploy applications on AWS."
+          >
+            Desarrollo APIs con Python y FastAPI, construyo agentes de IA con LangGraph y despliego
+            aplicaciones en AWS.
           </p>
-          <a class="correo-contacto" href="mailto:jfrangranadosmora@gmail.com">
-            jfrangranadosmora@gmail.com <span aria-hidden="true">↗</span>
-          </a>
-          <div class="descargas-cv" role="group" aria-label="Descargar currículum">
-            <a
-              class="boton boton-principal"
-              href="./documentos/Jesus_Granados_CV.pdf"
-              download
+          <div class="buttons">
+            <a class="btn primary" href="#proyectos"
+              ><i data-icon="layers"></i><span data-en="View projects">Ver proyectos</span></a
             >
-              CV visual <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              class="boton boton-secundario"
-              href="./documentos/Jesus_Granados_CV_ATS.pdf"
-              download
+            <a class="btn outline" download href="/documentos/Jesus_Granados_CV.pdf"
+              ><i data-icon="download"></i><span data-en="Résumé (ES)">Descargar CV</span></a
             >
-              CV para ATS <span aria-hidden="true">↓</span>
-            </a>
           </div>
-          <div class="datos-contacto">
-            <span>San José, Costa Rica</span>
-            <a href="tel:+50660697544">+506&nbsp;6069&nbsp;7544</a>
-            <a href="https://github.com/Ciscojes" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/jesus-granados-ba9aab1b4/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <span>Licencia de motocicleta</span>
+          <div class="social">
+            <a href="https://github.com/Ciscojes"><i data-icon="gh"></i>GitHub</a
+            ><a href="https://www.linkedin.com/in/jesus-granados-ba9aab1b4/"
+              ><i data-icon="li"></i>LinkedIn</a
+            ><span><i data-icon="map"></i>Costa Rica</span>
+          </div>
+        </div>
+        <div class="art">
+          <img
+            src="/imagenes/jesus-granados.jpg"
+            width="460"
+            height="460"
+            alt="Jesús Granados"
+            fetchpriority="high"
+          />
+        </div>
+      </section>
+      <section class="band" id="proyectos">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-en="Featured projects">Proyectos destacados</h2>
+            <button id="show" aria-controls="others" aria-expanded="false">
+              <i data-icon="grid"></i><span data-en="View all projects">Ver todos los proyectos</span>
+            </button>
+          </div>
+          <div class="feature" id="featured"></div>
+          <div id="others" hidden></div>
+        </div>
+      </section>
+      <section class="wrap split" id="habilidades">
+        <div>
+          <h2 data-en="Technical skills">Habilidades técnicas</h2>
+          <p
+            data-en="My main focus is backend engineering. I also build the interfaces and infrastructure I need to test my projects end to end."
+          >
+            Mi especialidad es el backend. También desarrollo las interfaces y preparo la infraestructura
+            para probar mis proyectos de principio a fin.
+          </p>
+          <img class="tech-art" src="/imagenes/stack.svg" width="700" height="550" loading="lazy" alt="" />
+        </div>
+        <ul class="skills">
+          <li>
+            <i data-icon="server"></i>
+            <h3>Backend</h3>
+            <p>Python, FastAPI, Pydantic, PostgreSQL, SQLAlchemy, Alembic</p>
+          </li>
+          <li>
+            <i data-icon="nodes"></i>
+            <h3 data-en="Applied AI">IA aplicada</h3>
+            <p data-en="LangGraph, hybrid RAG, embeddings, Gemini, LLM evaluation">
+              LangGraph, RAG híbrido, embeddings, Gemini, evaluación de LLM
+            </p>
+          </li>
+          <li>
+            <i data-icon="cloud"></i>
+            <h3 data-en="Cloud & quality">Cloud y calidad</h3>
+            <p>AWS EC2, EBS, Linux, Docker, Pytest, GitHub Actions</p>
+          </li>
+          <li>
+            <i data-icon="code"></i>
+            <h3>Frontend</h3>
+            <p>TypeScript, React, Next.js, Vite, HTML, Sass</p>
+          </li>
+        </ul>
+      </section>
+      <div class="band">
+        <section class="wrap split" id="sobre-mi">
+          <h2 data-en="About me">Sobre mí</h2>
+          <div>
+            <h3 class="story" data-en="From carpentry to software development">
+              De la carpintería al desarrollo de software
+            </h3>
+            <p
+              data-en="I’ve worked as a carpenter at AICON Edificadora since 2019. In the workshop, I check measurements before making a cut. I bring the same care to software by testing what happens when things don’t go to plan."
+            >
+              Desde 2019 trabajo como carpintero en AICON Edificadora. En el taller aprendí a comprobar las
+              medidas antes de cortar. En el software aplico ese mismo cuidado al probar qué ocurre cuando
+              algo se sale del plan.
+            </p>
+            <p
+              data-en="In ORQENTIVA, for example, two people could request the same time slot. I built the API to recheck availability when a booking is confirmed and to handle retries without creating a duplicate."
+            >
+              En ORQENTIVA, por ejemplo, dos personas pueden elegir el mismo horario. Diseñé la API para que
+              vuelva a comprobar la disponibilidad al confirmar y para que un reintento no duplique la cita.
+            </p>
+          </div>
+        </section>
+      </div>
+      <section class="wrap split" id="formacion">
+        <h2 data-en="Education">Formación</h2>
+        <div class="education">
+          <div>
+            <h3>BIG School</h3>
+            <p data-en="Master’s program in Software Development with AI">
+              Máster en Desarrollo de Software con IA
+            </p>
+            <small data-en="Final stage">Fase final</small>
+          </div>
+          <div>
+            <h3>Commit Academy</h3>
+            <p data-en="Cloud computing, AWS and DevOps">Cloud, AWS y DevOps</p>
+            <small data-en="In progress">En curso</small>
+          </div>
+          <div>
+            <h3>Conquer Blocks</h3>
+            <p data-en="Full Stack Web Development">Desarrollo Web Full Stack</p>
+            <small data-en="In progress">En curso</small>
+          </div>
+          <div>
+            <h3>Universidad Castro Carazo</h3>
+            <p data-en="Network Technician">Técnico en Redes</p>
+            <small data-en="Completed">Completado</small>
+          </div>
+          <details>
+            <summary>
+              <span data-en="Additional training">Formación complementaria</span><i data-icon="plus"></i>
+            </summary>
+            <p data-en="Cisco Networking Academy · CCNA and CCNP Enterprise coursework">
+              Cisco Networking Academy · Formación CCNA y CCNP Enterprise
+            </p>
+            <p data-en="VTEK Academy · Full Stack Python Development, 192 hours">
+              VTEK Academy · Desarrollo Full Stack con Python, 192 horas
+            </p>
+            <p data-en="Commit Academy · AWS fundamentals course certificate">
+              Commit Academy · Certificado de curso de fundamentos de AWS
+            </p>
+            <p data-en="INA · English for customer service">INA · Ejecutivo en Inglés para Servicios</p>
+          </details>
+        </div>
+      </section>
+      <section class="band" id="contacto">
+        <div class="wrap split">
+          <div>
+            <h2 data-en="Get in touch">Contacto</h2>
+            <p
+              data-en="I’m looking for junior backend and full stack roles. Available for remote work worldwide and hybrid positions in Costa Rica."
+            >
+              Busco oportunidades junior en backend o Full Stack. Estoy disponible para trabajo remoto
+              internacional e híbrido en Costa Rica.
+            </p>
+          </div>
+          <div class="info">
+            <a class="address" href="mailto:jfrangranadosmora@gmail.com">jfrangranadosmora@gmail.com</a>
+            <div class="buttons">
+              <a class="btn primary" href="mailto:jfrangranadosmora@gmail.com"
+                ><i data-icon="mail"></i><span data-en="Email me">Escribirme</span></a
+              ><a class="btn outline" href="/documentos/Jesus_Granados_CV_ATS.pdf" download
+                ><i data-icon="download"></i><span data-en="ATS résumé (ES)">CV para ATS</span></a
+              >
+            </div>
+            <div class="social">
+              <a href="https://github.com/Ciscojes"><i data-icon="gh"></i>GitHub</a
+              ><a href="https://www.linkedin.com/in/jesus-granados-ba9aab1b4/"
+                ><i data-icon="li"></i>LinkedIn</a
+              >
+            </div>
           </div>
         </div>
       </section>
     </main>
-
-    <footer>
-      <div class="container">
-        <p>Diseñado y desarrollado con HTML, Sass y JavaScript.</p>
-        <p>© <span data-year></span> Jesús Granados</p>
-      </div>
+    <footer class="wrap">
+      <span>© 2026 Jesús Granados</span><a href="#inicio" data-en="Back to top">Volver al inicio</a>
     </footer>
-
-    <script type="module" src="/src/main.js"></script>
+    <dialog id="detail" aria-labelledby="project-title">
+      <div class="modal">
+        <button class="close" aria-label="Cerrar" autofocus><i data-icon="x"></i></button>
+        <div id="content"></div>
+      </div>
+    </dialog>
   </body>
 </html>
