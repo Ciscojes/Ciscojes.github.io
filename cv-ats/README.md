@@ -1,19 +1,20 @@
-# CV ATS de Jesús Granados
+# Currículums de Jesús Granados
 
-Esta carpeta contiene:
+Edita el contenido común en `cv.html`. La plantilla también se puede abrir en el navegador con los estilos de impresión de `cv.css`. Mantén el encabezado con nombre, perfil, contacto y enlaces. Dentro de `main`, usa `h2` para secciones, `h3` para títulos con un enlace opcional y `p` para párrafos de texto plano.
 
-- `cv.html`: versión editable e imprimible de dos columnas.
-- `cv.css`: estilos con perfil lateral y contenido principal.
-- `Jesus_Granados_CV_ATS.pdf`: versión visual de dos columnas.
-- `Jesus_Granados_CV_ATS_una_columna.pdf`: respaldo ATS clásico de una columna.
-- `generar-pdf.js`: genera el CV visual de dos columnas y actualiza su copia pública.
-- `generar-ats.js`: genera el CV ATS de una columna y actualiza su copia pública.
-- `verificar-pdf.js`: comprueba páginas, texto, enlaces y cobertura de los datos canónicos de la web en ambos PDF.
+Ejecuta estos comandos en esta carpeta para regenerar y comprobar ambas versiones.
 
-Comandos:
-
-```bash
-npm install
+```sh
+npm ci
 npm run generate
 npm run verify
 ```
+
+Los dos scripts usan el generador compartido `generar-cv.js` con PDFKit e Inter. Generan documentos de una columna y una página A4. Las copias locales mantienen los nombres anteriores para conservar la compatibilidad.
+
+| Versión | Copia local | Archivo en public/documentos |
+| --- | --- | --- |
+| Visual | Jesus_Granados_CV_ATS.pdf | Jesus_Granados_CV.pdf |
+| ATS | Jesus_Granados_CV_ATS_una_columna.pdf | Jesus_Granados_CV_ATS.pdf |
+
+La verificación comprueba los datos comunes a la web y la plantilla, la presencia de texto extraíble y enlaces, el número de páginas y la igualdad de las copias públicas con las locales. Revisa también la composición visual antes de publicar.
